@@ -129,6 +129,15 @@
     }
     .contact-items { display: flex; flex-wrap: wrap; gap: 24px; }
     .contact-items span strong { color: var(--text); }
+    #subpage-frame {
+      display: none;
+      width: 100%;
+      height: calc(100vh - 69px);
+      border: none;
+      background: #fff;
+    }
+    body.viewing-sub #main-home, body.viewing-sub #contact { display: none; }
+    body.viewing-sub #subpage-frame { display: block; }
   </style>
 </head>
 <body>
@@ -136,23 +145,23 @@
     <div class="container nav">
       <a href="/" class="brand">MOVAN</a>
       <nav class="nav-links">
-        <a href="#">Trang chủ</a>
-        <a href="#about">Giới thiệu</a>
+        <a href="#" onclick="showHome(event)">Trang chủ</a>
+        <a href="#about" onclick="showHome(event, 'about')">Giới thiệu</a>
         <div class="dropdown">
-          <a href="#domains" class="dropdown-trigger">Lĩnh vực ▾</a>
+          <a href="#domains" class="dropdown-trigger" onclick="showHome(event, 'domains')">Lĩnh vực ▾</a>
           <div class="dropdown-menu">
-            <a href="/design/">Design</a>
-            <a href="/edit/">Edit</a>
-            <a href="/it/">IT</a>
-            <a href="/mecha/">Mechanic</a>
+            <a href="/design/" onclick="openSub(event, '/design/')">Design</a>
+            <a href="/edit/" onclick="openSub(event, '/edit/')">Edit</a>
+            <a href="/it/" onclick="openSub(event, '/it/')">IT</a>
+            <a href="/mecha/" onclick="openSub(event, '/mecha/')">Mechanic</a>
           </div>
         </div>
-        <a href="#contact">Liên hệ</a>
+        <a href="#contact" onclick="showHome(event, 'contact')">Liên hệ</a>
       </nav>
     </div>
   </header>
 
-  <main>
+  <main id="main-home">
     <section class="hero" id="about">
       <div class="container">
         <span class="hero-tag">Nguyễn Tất Lượng • Portfolio</span>
@@ -176,7 +185,7 @@
         </div>
 
         <div class="grid">
-          <a href="/design/" class="card">
+          <a href="/design/" class="card" onclick="openSub(event, '/design/')">
             <div>
               <div class="card-num">01 / DESIGN</div>
               <h3>Graphic Design</h3>
@@ -185,7 +194,7 @@
             <span class="card-link">Xem Portfolio Design →</span>
           </a>
 
-          <a href="/edit/" class="card">
+          <a href="/edit/" class="card" onclick="openSub(event, '/edit/')">
             <div>
               <div class="card-num">02 / MEDIA</div>
               <h3>Video Editing &amp; Media</h3>
@@ -194,7 +203,7 @@
             <span class="card-link">Xem Portfolio Media →</span>
           </a>
 
-          <a href="/it/" class="card">
+          <a href="/it/" class="card" onclick="openSub(event, '/it/')">
             <div>
               <div class="card-num">03 / TECHNOLOGY</div>
               <h3>IT &amp; Web Development</h3>
@@ -203,7 +212,7 @@
             <span class="card-link">Xem Portfolio IT →</span>
           </a>
 
-          <a href="/mecha/" class="card">
+          <a href="/mecha/" class="card" onclick="openSub(event, '/mecha/')">
             <div>
               <div class="card-num">04 / ENGINEERING</div>
               <h3>Mechanical &amp; 3D</h3>
@@ -216,6 +225,8 @@
     </section>
   </main>
 
+  <iframe id="subpage-frame" title="Portfolio Subpage"></iframe>
+
   <footer id="contact">
     <div class="container footer-inner">
       <div>© 2026 MOVAN — Nguyễn Tất Lượng</div>
@@ -226,5 +237,25 @@
       </div>
     </div>
   </footer>
+
+  <script>
+    function openSub(e, url) {
+      if (e) e.preventDefault();
+      document.getElementById('subpage-frame').src = url;
+      document.body.classList.add('viewing-sub');
+      window.scrollTo(0, 0);
+    }
+    function showHome(e, sectionId) {
+      if (e) e.preventDefault();
+      document.body.classList.remove('viewing-sub');
+      document.getElementById('subpage-frame').src = '';
+      if (sectionId) {
+        const el = document.getElementById(sectionId);
+        if (el) el.scrollIntoView({ behavior: 'smooth' });
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+  </script>
 </body>
 </html>
