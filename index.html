@@ -3,27 +3,206 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Movan Portfolio</title>
+  <title>Movan — Nguyễn Tất Lượng | Portfolio</title>
   <style>
-    body { font-family: system-ui, -apple-system, sans-serif; background: #0d0d0d; color: #fff; display: flex; min-height: 100vh; align-items: center; justify-content: center; margin: 0; }
-    .wrap { text-align: center; max-width: 720px; padding: 32px; }
-    h1 { font-size: 2.2rem; margin-bottom: 12px; }
-    p { color: #aaa; margin-bottom: 32px; }
-    .grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
-    a { display: block; padding: 24px; background: #181818; border: 1px solid #2c2c2c; border-radius: 12px; color: #fff; text-decoration: none; font-weight: 700; font-size: 1.1rem; transition: 0.2s; }
-    a:hover { border-color: #fff; background: #222; }
+    :root {
+      --bg: #0b0b0c;
+      --surface: #141416;
+      --surface-hover: #1c1c20;
+      --border: #26262b;
+      --text: #f4f4f5;
+      --muted: #a1a1aa;
+      --accent: #ffffff;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 50;
+      background: rgba(11, 11, 12, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      height: 68px;
+    }
+    .brand { font-weight: 800; font-size: 1.2rem; letter-spacing: 0.06em; }
+    .nav-links { display: flex; gap: 28px; font-size: 0.95rem; color: var(--muted); }
+    .nav-links a:hover { color: var(--accent); }
+
+    /* Hero */
+    .hero { padding: 88px 0 64px; border-bottom: 1px solid var(--border); }
+    .hero-tag {
+      display: inline-block; font-size: 0.8rem; font-weight: 600;
+      letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 14px; border-radius: 999px; margin-bottom: 24px;
+    }
+    .hero h1 {
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 800; line-height: 1.12; letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero p {
+      max-width: 660px; font-size: 1.1rem; color: var(--muted);
+      margin-bottom: 36px;
+    }
+    .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center;
+      padding: 12px 24px; border-radius: 8px; font-weight: 600; font-size: 0.95rem;
+      transition: 0.2s;
+    }
+    .btn-primary { background: var(--accent); color: #000; }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-outline { border: 1px solid var(--border); color: var(--text); }
+    .btn-outline:hover { border-color: var(--accent); }
+
+    /* Domains */
+    .section { padding: 72px 0; }
+    .section-head { margin-bottom: 40px; }
+    .section-head h2 { font-size: 1.9rem; font-weight: 800; margin-bottom: 8px; }
+    .section-head p { color: var(--muted); font-size: 1rem; }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+    @media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 28px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
+    }
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      background: var(--surface-hover);
+    }
+    .card-num { font-size: 0.85rem; font-weight: 700; color: var(--muted); margin-bottom: 12px; }
+    .card h3 { font-size: 1.4rem; font-weight: 700; margin-bottom: 10px; }
+    .card p { color: var(--muted); font-size: 0.95rem; margin-bottom: 24px; }
+    .card-link {
+      font-size: 0.9rem; font-weight: 600; color: var(--accent);
+      display: inline-flex; align-items: center; gap: 6px;
+    }
+
+    /* Footer / Contact */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 48px 0;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    .footer-inner {
+      display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center;
+    }
+    .contact-items { display: flex; flex-wrap: wrap; gap: 24px; }
+    .contact-items span strong { color: var(--text); }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <h1>MOVAN PORTFOLIO</h1>
-    <p>Chọn lĩnh vực bạn muốn xem</p>
-    <div class="grid">
-      <a href="/design/">Graphic Design</a>
-      <a href="/edit/">Video Editing &amp; Media</a>
-      <a href="/it/">IT &amp; Web Development</a>
-      <a href="/mecha/">Mechanical &amp; 3D</a>
+  <header>
+    <div class="container nav">
+      <a href="/" class="brand">MOVAN</a>
+      <nav class="nav-links">
+        <a href="#about">Giới thiệu</a>
+        <a href="#domains">Lĩnh vực</a>
+        <a href="#contact">Liên hệ</a>
+      </nav>
     </div>
-  </div>
+  </header>
+
+  <main>
+    <section class="hero" id="about">
+      <div class="container">
+        <span class="hero-tag">Nguyễn Tất Lượng • Portfolio</span>
+        <h1>Sáng tạo hình ảnh,<br />Video &amp; Công nghệ.</h1>
+        <p>
+          Tổng hợp các dự án thực chiến trong 4 lĩnh vực: Thiết kế đồ họa, Quay dựng Video &amp; Media,
+          Phát triển Web/IT và Thiết kế Cơ khí 3D.
+        </p>
+        <div class="hero-actions">
+          <a href="#domains" class="btn btn-primary">Xem các lĩnh vực</a>
+          <a href="#contact" class="btn btn-outline">Liên hệ hợp tác</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="domains">
+      <div class="container">
+        <div class="section-head">
+          <h2>Lĩnh vực chuyên môn</h2>
+          <p>Chọn từng chuyên mục để xem CV chi tiết và các dự án đã thực hiện.</p>
+        </div>
+
+        <div class="grid">
+          <a href="/design/" class="card">
+            <div>
+              <div class="card-num">01 / DESIGN</div>
+              <h3>Graphic Design</h3>
+              <p>Thiết kế bộ nhận diện thương hiệu, Logo, Banner, Poster, Catalogue và ấn phẩm truyền thông.</p>
+            </div>
+            <span class="card-link">Xem Portfolio Design →</span>
+          </a>
+
+          <a href="/edit/" class="card">
+            <div>
+              <div class="card-num">02 / MEDIA</div>
+              <h3>Video Editing &amp; Media</h3>
+              <p>Quay dựng TVC, phóng sự, sự kiện, Visual LED, chỉnh màu (Color Grading) và Motion Graphics.</p>
+            </div>
+            <span class="card-link">Xem Portfolio Media →</span>
+          </a>
+
+          <a href="/it/" class="card">
+            <div>
+              <div class="card-num">03 / TECHNOLOGY</div>
+              <h3>IT &amp; Web Development</h3>
+              <p>Phát triển giao diện Web (Frontend), quản trị hệ thống, tự động hóa và hỗ trợ kỹ thuật IT.</p>
+            </div>
+            <span class="card-link">Xem Portfolio IT →</span>
+          </a>
+
+          <a href="/mecha/" class="card">
+            <div>
+              <div class="card-num">04 / ENGINEERING</div>
+              <h3>Mechanical &amp; 3D</h3>
+              <p>Thiết kế máy, mô hình 3D (AutoCAD, 3ds Max), bản vẽ kỹ thuật và lập trình gia công CNC.</p>
+            </div>
+            <span class="card-link">Xem Portfolio Cơ khí →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact">
+    <div class="container footer-inner">
+      <div>© 2026 MOVAN — Nguyễn Tất Lượng</div>
+      <div class="contact-items">
+        <span><strong>Email:</strong> nguyentatluong2910@gmail.com</span>
+        <span><strong>SĐT:</strong> 0367727740</span>
+        <span><strong>Địa chỉ:</strong> Kiến Hưng - Hà Đông, Hà Nội</span>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
